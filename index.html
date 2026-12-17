@@ -5,117 +5,110 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Відповіді ФВС</title>
-<meta name="claude:search" content="Довідник відповідей на тести з фізичного виховання та спорту: обираєш номер тесту й бачиш усі його питання з правильними варіантами. Є пошук за текстом питання по всіх тестах. Оформлено як бігова доріжка з номерами тестів на стартових номерах. Шпаргалка, ключ відповідей, answer key.">
+<meta name="claude:search" content="Довідник відповідей на тести з фізичного виховання та спорту: список тестів зліва, праворуч усі питання обраного тесту з позначеними правильними варіантами. Є пошук по всіх тестах і режим лише правильних відповідей. Сучасний мінімалістичний інтерфейс із картками. Шпаргалка, ключ відповідей, answer key.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#ffffff,#14100f);--ink:light-dark(#1b1412,#f3ece9);--mute:light-dark(#6d605b,#b3a5a0);
---track:#b8432f;--track2:#9a3524;--line:#fff6ee;--ok:light-dark(#0f7a4a,#5fd39a);--okbg:light-dark(#e7f6ee,#12301f);
---card:light-dark(#f6f1ee,#1f1917);--rule:light-dark(#e4dad5,#352b28);--bib:#ffffff;--bibink:#1b1412}
+--bg:light-dark(#ffffff,#0e0e10);--soft:light-dark(#f4f4f5,#18181b);--line:light-dark(#e4e4e7,#27272a);
+--ink:light-dark(#09090b,#fafafa);--mute:light-dark(#71717a,#a1a1aa);
+--acc:#e5482f;--accsoft:light-dark(#fdece8,#2a1410);
+--ok:light-dark(#15803d,#4ade80);--oksoft:light-dark(#ecfdf3,#0f2418);--okline:light-dark(#bbf7d0,#14532d)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
-.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1000px;margin:0 auto}
-header{background:var(--track);color:var(--line);padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(20px,3vw,36px);
- background-image:repeating-linear-gradient(180deg,transparent 0 62px,rgba(255,246,238,.55) 62px 64px);}
-h1{font:800 clamp(36px,6vw,52px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 6px}
-header p{margin:0 0 20px;max-width:62ch;opacity:.92}
-#bibs{display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:10px}
-.bib{appearance:none;border:0;cursor:pointer;background:var(--bib);color:var(--bibink);border-radius:6px;min-height:64px;
- font:800 30px/1 "Barlow Condensed",sans-serif;display:grid;place-items:center;position:relative;box-shadow:0 3px 0 var(--track2)}
-.bib::before,.bib::after{content:"";position:absolute;top:7px;width:6px;height:6px;border-radius:50%;background:var(--track)}
-.bib::before{left:8px}.bib::after{right:8px}
-.bib[aria-pressed=true]{background:#1b1412;color:#fff6ee;box-shadow:0 3px 0 #000}
-.bib:focus-visible,input:focus-visible,label:focus-within{outline:3px solid #ffd24a;outline-offset:2px}
-.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:18px}
-#q{flex:1 1 260px;font:16px Barlow,sans-serif;padding:12px 14px;min-height:48px;border-radius:6px;border:0;background:#fff;color:#1b1412}
-.tools label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer}
-.tools input[type=checkbox]{width:20px;height:20px;accent-color:#1b1412}
-main{padding-top:28px;padding-bottom:56px}
-#head h2{font:800 clamp(28px,4vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0 0 4px}
-#head p{margin:0 0 20px;color:var(--mute)}
-#head a{color:inherit}
-ol{list-style:none;margin:0;padding:0;display:grid;gap:14px}
-li.qa{background:var(--card);border-radius:8px;padding:16px 18px;border-left:6px solid var(--track)}
-.qn{font:700 15px "Barlow Condensed",sans-serif;color:var(--track);letter-spacing:.02em}
-.qt{font-weight:600;font-size:17px;margin:2px 0 10px}
-ul.opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-ul.opts li{padding:6px 10px 6px 34px;border-radius:5px;position:relative;color:var(--mute)}
-ul.opts li::before{content:"";position:absolute;left:10px;top:12px;width:12px;height:12px;border-radius:3px;border:2px solid var(--rule)}
-ul.opts li.ok{background:var(--okbg);color:var(--ink);font-weight:600}
-ul.opts li.ok::before{border:0;width:14px;height:8px;top:11px;border-left:3px solid var(--ok);border-bottom:3px solid var(--ok);transform:rotate(-45deg);border-radius:0}
-.hide-wrong ul.opts li:not(.ok){display:none}
-.tag{display:inline-block;font-size:13px;color:var(--mute);margin-left:8px}
-mark{background:#ffd24a;color:#1b1412;border-radius:2px}
-#empty{color:var(--mute)}
-footer{border-top:1px solid var(--rule);padding-top:18px;padding-bottom:28px;color:var(--mute);font-size:14px}
-@media (prefers-reduced-motion:no-preference){.bib{transition:transform .12s}.bib:hover{transform:translateY(-2px)}}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 
-/* ===== New Year theme ===== */
-:root{--pine:#1f5a3f;--gold:#ffd24a}
-header{position:relative;overflow:hidden;padding-top:0;padding-bottom:76px;
- background-image:repeating-linear-gradient(180deg,transparent 0 62px,rgba(255,246,238,.45) 62px 64px)}
-header>.wrap{position:relative;padding-top:22px}
-.snow,.garland,.drift,.hat{pointer-events:none}
-.snow{position:absolute;inset:0;opacity:.85;background-size:220px 220px;
- background-image:radial-gradient(circle at 12px 30px,#fff 1.6px,transparent 2.4px),radial-gradient(circle at 80px 110px,#fff 2.2px,transparent 3px),radial-gradient(circle at 150px 60px,rgba(255,255,255,.8) 1.4px,transparent 2.2px),radial-gradient(circle at 190px 170px,#fff 1.8px,transparent 2.6px),radial-gradient(circle at 40px 190px,rgba(255,255,255,.7) 1.2px,transparent 2px)}
-@media (prefers-reduced-motion:no-preference){.snow{animation:ny-fall 14s linear infinite}}
-@keyframes ny-fall{from{background-position:0 0}to{background-position:30px 220px}}
-.garland{position:relative;max-width:1100px;height:40px;margin:0 auto;border-top:2px solid #3a1d17;display:flex;justify-content:space-between;align-items:flex-start}
-.garland span{flex:none;display:flex;flex-direction:column;align-items:center}
-.garland span::before{content:"";width:2px;height:var(--cord);background:#3a1d17}
-.garland i{width:7px;height:5px;background:#3a1d17;border-radius:1px}
-.garland span::after{content:"";width:12px;height:17px;border-radius:50% 50% 50% 50%/60% 60% 42% 42%;background:var(--c);box-shadow:0 0 10px var(--c)}
-.drift{position:absolute;left:0;bottom:-2px;width:100%;height:46px;display:block}
-.drift path{fill:var(--bg)}
-#bibs{gap:12px 10px}
-.bib{min-height:56px}
-.bib:nth-child(even)::before,.bib:nth-child(even)::after{background:var(--pine)}
-.bib[aria-pressed=true]{background:var(--pine);color:var(--line);box-shadow:0 3px 0 #0c2a1d}
-.bib[aria-pressed=true]::before,.bib[aria-pressed=true]::after{background:var(--gold)}
-.hat{display:none;position:absolute;top:-17px;right:-9px;transform:rotate(14deg)}
-.bib[aria-pressed=true] .hat{display:block}
-main{padding-top:20px}
-#head a{color:var(--ink)}#head a:hover{color:var(--track)}
-li.qa{position:relative;overflow:hidden;border-left:0;padding-left:26px}
-li.qa::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;pointer-events:none;
- background:repeating-linear-gradient(45deg,var(--track) 0 6px,var(--line) 6px 12px)}
-.tag{font:400 13px Barlow,sans-serif}
-ul.opts li{padding-left:36px}
-ul.opts li::before{top:10px;width:16px;height:16px}
-ul.opts li.ok::before{top:10px;width:16px;height:16px;border:0;border-radius:0;transform:none;background:var(--ok);
- mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2 8.5l4 4 8-9' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px 16px no-repeat}
-footer{border-top:0;padding-top:0}
-footer .wrap{border-top:1px solid var(--rule);padding-top:18px}
-/* ===== /New Year theme ===== */
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:12px max(16px,3vw);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em;margin-right:auto}
+.logo b{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--acc);color:#fff;font-size:15px}
+.search{position:relative;flex:1 1 280px;max-width:460px}
+.search input{width:100%;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--soft);padding:0 44px 0 40px;font-size:16px}
+.search svg{position:absolute;left:13px;top:13px;color:var(--mute)}
+.search kbd{position:absolute;right:10px;top:10px;font:600 12px Onest,sans-serif;color:var(--mute);border:1px solid var(--line);border-radius:6px;padding:2px 7px;background:var(--bg)}
+.sw{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;color:var(--mute);font-weight:500;user-select:none}
+.sw input{position:absolute;opacity:0;width:1px;height:1px}
+.sw i{width:40px;height:24px;border-radius:99px;background:var(--line);position:relative;transition:background .15s}
+.sw i::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 2px #0003;transition:transform .15s}
+.sw input:checked+i{background:var(--ok)}.sw input:checked+i::after{transform:translateX(16px)}
+.sw input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+
+.page{max-width:1240px;margin:0 auto;padding:24px max(16px,3vw) 64px;display:grid;grid-template-columns:280px minmax(0,1fr);gap:32px;align-items:start}
+aside{position:sticky;top:88px;max-height:calc(100vh - 110px);overflow:auto;padding-right:4px}
+aside h3{margin:0 0 10px;font-size:13px;font-weight:600;color:var(--mute)}
+#tests{display:grid;gap:4px}
+.t{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;text-align:left;width:100%;border:0;background:none;padding:8px;border-radius:12px;cursor:pointer;min-height:48px}
+.t b{display:grid;place-items:center;width:36px;height:36px;border-radius:10px;background:var(--soft);font-weight:700;font-size:15px}
+.t span{font-size:14px;line-height:1.3;color:var(--mute);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.t:hover{background:var(--soft)}
+.t[aria-current=true]{background:var(--accsoft)}
+.t[aria-current=true] b{background:var(--acc);color:#fff}
+.t[aria-current=true] span{color:var(--ink)}
+
+.hero{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin-bottom:22px}
+.hero h1{margin:0;font-size:clamp(34px,5vw,48px);line-height:1.05;font-weight:800;letter-spacing:-.025em}
+.hero p{margin:8px 0 0;color:var(--mute);max-width:60ch}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.chip{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:99px;background:var(--soft);font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}
+a.chip:hover{background:var(--line)}
+.nav{display:flex;gap:8px}
+.nav button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);cursor:pointer;display:grid;place-items:center}
+.nav button:hover:not(:disabled){background:var(--soft)}
+.nav button:disabled{opacity:.35;cursor:default}
+
+#list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.qa{border:1px solid var(--line);border-radius:18px;padding:18px 20px 16px;background:var(--bg)}
+.qh{display:flex;gap:12px;align-items:flex-start}
+.qh b{flex:none;display:grid;place-items:center;min-width:30px;height:30px;padding:0 8px;border-radius:9px;background:var(--soft);font-weight:700;font-size:14px}
+.qt{font-weight:600;font-size:17px;line-height:1.45;padding-top:2px}
+.meta{font-size:13px;color:var(--mute);margin:2px 0 0}
+.opts{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
+.opts li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;padding:9px 12px;border-radius:12px;color:var(--mute);border:1px solid transparent}
+.opts li::before{content:"";width:18px;height:18px;margin-top:2px;border-radius:50%;border:1.5px solid var(--line)}
+.opts li.ok{background:var(--oksoft);border-color:var(--okline);color:var(--ink);font-weight:600}
+.opts li.ok::before{border:0;background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9.3l2.6 2.6L13 6.4' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/18px no-repeat}
+.only .opts li:not(.ok){display:none}
+mark{background:#fde047;color:#09090b;border-radius:3px;padding:0 1px}
+#empty{color:var(--mute);padding:24px 0}
+footer{max-width:1240px;margin:0 auto;padding:0 max(16px,3vw) 32px;color:var(--mute);font-size:14px}
+
+@media (max-width:860px){
+ .page{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:12px}
+ aside{position:static;max-height:none;overflow:visible;margin:0 calc(-1*max(16px,3vw));padding:0}
+ aside h3{display:none}
+ #tests{display:flex;overflow-x:auto;gap:8px;padding:4px max(16px,3vw) 8px;scroll-snap-type:x proximity;scrollbar-width:none}
+ #tests::-webkit-scrollbar{display:none}
+ .t{flex:none;width:auto;grid-template-columns:auto;padding:0;min-height:0;scroll-snap-align:start}
+ .t span{display:none}
+ .t b{width:48px;height:48px;border-radius:14px;font-size:17px}
+ .t[aria-current=true]{background:none}
+ .kbd-hint{display:none}
+ .search kbd{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<header class="band">
-<!-- New Year: snow + garland -->
-<div class="snow" aria-hidden="true"></div>
-<div class="garland" id="garland" aria-hidden="true"></div>
-<div class="wrap">
- <h1>Відповіді ФВС</h1>
- <p>Обери тест. Порядок у Moodle інший — звіряй за текстом.</p>
- <div id="bibs" role="group" aria-label="Тести"></div>
- <div class="tools">
-  <input id="q" type="search" placeholder="Пошук по всіх тестах" aria-label="Пошук">
-  <label><input id="onlyok" type="checkbox"> Лише правильні</label>
- </div>
+<div class="top"><div class="in">
+ <div class="logo"><b>ФВС</b>Відповіді на тести</div>
+ <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+  <input id="q" type="search" placeholder="Пошук по всіх тестах" aria-label="Пошук по всіх тестах" autocomplete="off"><kbd>/</kbd></label>
+ <label class="sw"><input id="onlyok" type="checkbox"><i></i>Лише правильні</label>
+</div></div>
+<div class="page">
+ <aside><h3>Тести</h3><nav id="tests" aria-label="Тести"></nav></aside>
+ <main>
+  <div class="hero"><div id="head"></div>
+   <div class="nav"><button id="prev" aria-label="Попередній тест"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><button id="next" aria-label="Наступний тест"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+  </div>
+  <ol id="list"></ol>
+  <p id="empty" hidden>Нічого не знайдено. Спробуй коротший шматок питання.</p>
+ </main>
 </div>
-<!-- New Year: snow drift -->
-<svg class="drift" aria-hidden="true" focusable="false" viewBox="0 0 1200 48" preserveAspectRatio="none"><path d="M0 26 C60 8 110 30 170 18 C240 4 290 28 360 20 C430 12 470 2 540 16 C610 30 660 10 730 14 C800 18 840 34 910 22 C980 10 1030 4 1100 18 C1150 26 1180 20 1200 16 L1200 48 L0 48 Z"/></svg>
-</header>
-<main class="band"><div class="wrap">
- <div id="head"></div>
- <ol id="list"></ol>
- <p id="empty" hidden>Нічого не знайдено. Спробуй коротший шматок питання.</p>
-</div></main>
-<footer class="band"><div class="wrap">Відповіді перевірено на повний бал. Тест 12 — нормативи на відео.</div></footer>
+<footer>Усі відповіді перевірено: за кожне питання отримано повний бал. Порядок питань і варіантів у Moodle щоразу інший — звіряй за текстом. Тест 12 — нормативи на відео.</footer>
 <script type="application/json" id="data">[{"n":1,"lecture":"Лк 1. Фізична культура у вищих освітніх установах","url":"https://dl.nure.ua/mod/quiz/view.php?id=875636","qs":[{"q":"Засновник системи фізичної освіти","o":["П'єр де Кубертен","М.В. Ломоносів","П.Ф. Лесгафт"],"a":[2],"multi":false},{"q":"Які головні особливості відрізняють спорт від загальної фізичної культури?","o":["Обов'язкова наявність змагального компонента","Обов'язкове складання нормативів державних тестів.","Орієнтація на граничні навантаження та максимальні результати","Повна відсутність будь-яких правил та регламенту"],"a":[0,2],"multi":true},{"q":"Процес розвитку рухових якостей та набуття рухових навичок це","o":["фізичний розвиток","фізична культура","фізичне виховання"],"a":[2],"multi":false},{"q":"Які функції виконує фізична культура як соціальний феномен?","o":["Інтелектуальний розвиток","Політична пропаганда","Фінансове накопичення","Соціальна адаптація"],"a":[0,3],"multi":true},{"q":"Завдання фізичного виховання:","o":["Підвищення рівня психофізичної підготовленості","Формування стійкої мотивації до здорового способу життя","Винятково підготовка професійних спортсменів","досягнення спортивних рекордів"],"a":[0,1],"multi":true},{"q":"Прилучення людини до фізичної культури, в процесі якого особистість опановує системою цінностей, знань, творчо розвиває фізичні здібності, психічні, етично і інші якості.","o":["физическое воспитание","физическая культура","физическое развитие","физическое образование"],"a":[3],"multi":false},{"q":"В умовах цифровізації та гіподинамії в інженерів та IT-фахівців зростає ризик професійних захворювань (остеохондроз, синдром зап'ясткового каналу, гіпертонія). Які з перерахованих завдань фізичного виховання у ВНЗ безпосередньо спрямовані на профілактику цих професійних загроз згідно концепції ФК?","o":["Досягнення максимальних спортивних результатів лише на рівні майстра спорту підвищення престижу вузу.","Виховання сталої потреби у систематичному використанні оздоровчих методик (дихальна гімнастика, стретчинг) як робочого дня майбутнього спеціаліста.","Збільшення частки теоретичних лекцій з біомеханіки рухів без практичного застосування.","Формування навичок самостійного складання комплексів вправ для профілактики професійних захворювань (гімнастика для очей, шиї, спини, пальців)."],"a":[1,3],"multi":true},{"q":"Після проходження медичного обстеження студенти розподіляються за такими медичними групами","o":["основна, спеціальна, лікувальна","основна, підготовча, спеціальна","основна, спортивна, спеціальна"],"a":[2],"multi":false}]},{"n":2,"lecture":"Лк 2. Як рух впливає на наше тіло","url":"https://dl.nure.ua/mod/quiz/view.php?id=891834","qs":[{"q":"Чим корисний стретчинг (розтяжка) для організму людини?","o":["Підвищує еластичність м'язів і зв'язок та покращує живлення хрящової тканини.","Викликає потужний викид адреналіну та максимальне прискорення метаболізму.","Сприяє зниженню рівня кортизолу (гормону стресу) та покращує відновлення.","Використовується як основний метод для нарощування м'язової об'ємності"],"a":[0,2],"multi":true},{"q":"Які особливості та ефекти характерні для силового (анаеробного) тренування?","o":["Стимулює зростання рівнів тестостерону та гормону росту після тренування.","Повністю виключає ризик стрибків артеріального тиску при роботі з великою вагою.","Головним чином активує парасимпатичну нервову систему для глибокого розслаблення під час підйому ваги.","Сприяє гіпертрофії м'язів та підвищенню щільності кісткової тканини."],"a":[0,3],"multi":true},{"q":"Чому танці вважаються унікальним та дуже ефективним видом фізичної активності?","o":["Вони повністю замінюють потребу у відновленні та сні.","Вони поєднують вивчення нових складних рухів із соціальною взаємодією, що максимально активує мозок.","Вони сприяють омолодженню центрів пам'яті та розвитку координації й гнучкості.","Вони діють виключно на м'язи ніг, взагалі не задіюючи нервову систему."],"a":[1,2],"multi":true},{"q":"Що таке механотрансдукція та які клітинні структури беруть участь у сприйнятті навантаження?","o":["Це процес, який відбувається виключно в клітинах головного мозку без участі м'язів.","Це процес перетворення механічного впливу (тиску, розтягу) у біохімічні та електричні сигнали клітини.","Це процес накопичення жирової тканини під час тривалого відпочинку."],"a":[1],"multi":false},{"q":"Який позитивний вплив має аеробне (кардіо) навантаження на організм?","o":["Забезпечує максимальну гіпертрофію (ріст) м'язової маси.","Підвищує рівень нейротрофічного фактора мозку (BDNF) та покращує настрій завдяки ендорфінам.","Зміцнює серцевий м'яз, знижує артеріальний тиск і підвищує чутливість до інсуліну.","Повністю блокує вироблення ендорфінів для економії енергії організму."],"a":[1,2],"multi":true},{"q":"Які з наведених принципів належать до основ безпечного тренування?","o":["Регулярність і систематичність навантажень є важливішими за їхню надмірну інтенсивність.","Принцип суперкомпенсації передбачає відновлення організму вище початкового рівня за умов правильного відпочинку.","Розминка та заминка є необов'язковими елементами і можуть бути повністю виключені.","B. При появі гострого болю чи запаморочення слід продовжувати тренування через силу."],"a":[0,1],"multi":true}]},{"n":3,"lecture":"Лк 3. Рухова активність та когнітивні функції в умовах хронічного стресу","url":"https://dl.nure.ua/mod/quiz/view.php?id=891904","qs":[{"q":"Які когнітивні функції найшвидше страждають в умовах тривалого хронічного стресу?:","o":["Базова гострота зору та слуху.","Довгострокова процедурна пам'ять.","Виконавчі функції (робоча пам'ять, контроль уваги, планування)."],"a":[2],"multi":false},{"q":"Увага це?:","o":["Планування, самоконтроль і прийняття рішень.","Здатність зосереджуватися на ключових завданнях.","Швидкість обробки надходячої інформації."],"a":[1],"multi":false},{"q":"Що таке «когнітивний рефреймінг» у контексті подолання стресу?:","o":["Процес зміни перспективи або інтерпретації ситуації для зниження її стресового впливу.","Метод фізичного зняття м'язових затисків через масаж.","Повна відмова від будь-яких роздумів про проблему."],"a":[0],"multi":false},{"q":"Вивільнення якого гормону запускає стрес?:","o":["Дофамін.","Кортизол","Естроген."],"a":[1],"multi":false},{"q":"Як хронічний стрес впливає на мигдалеподібне тіло?:","o":["Повністю замінює нейрони на гліальні клітини.","Збільшує об'єм та стимулює нейрогенез.","Робить ділянку мозку гіперактивною , посилюючи відчуття тривоги та настороженості."],"a":[2],"multi":false},{"q":"Який мінімальний механізм зв'язку між руховою активністю та покращенням когнітивних здібностей зазвичай виділяють вчені?:","o":["Покращення кровопостачання мозку та утворення нових судин. .","Швидке виснаження енергетичних запасів печінки","Зменшення кількості кісткової маси."],"a":[0],"multi":false}]},{"n":4,"lecture":"Лк 4. Роль фізичної активності у покращенні концентрації уваги та саморегуляції","url":"https://dl.nure.ua/mod/quiz/view.php?id=899029","qs":[{"q":"Що характеризує саморегуляцію студента","o":["Свідоме керування власною поведінкою та діяльністю","Контроль власного емоційного стану","Постійне збільшення фізичного навантаження","Відмова від перерв під час навчання"],"a":[0,1],"multi":true},{"q":"Що таке концентрація уваги","o":["Здатність виконувати максимальне фізичне навантаження","Здатність підтримувати необхідний рівень зосередженості протягом певного часу","Здатність зосереджувати психічну діяльність на певному завданні","Здатність працювати без відпочинку"],"a":[1,2],"multi":true},{"q":"Що доцільно враховувати під час вибору фізичного навантаження","o":["Власне самопочуття","Необхідність завжди працювати з максимальною інтенсивністю","Можливість ігнорувати втому","Власний рівень фізичної підготовленості"],"a":[0,3],"multi":true},{"q":"Які характеристики належать до властивостей уваги","o":["Вибірковість","Сила","Стійкість","Витривалість"],"a":[0,2],"multi":true},{"q":"Яка послідовність відповідає практичній моделі розвитку саморегуляції","o":["Самоконтроль → оцінювання результату → корекція програми","Мета → планування → фізична активність","Максимальне навантаження → втома → продовження роботи","Навчання → відмова від фізичної активності → робота без перерв"],"a":[0,1],"multi":true},{"q":"Відмова від перерв під час навчання","o":["Повністю замінює навчальну діяльність","Сприяє переключенню уваги та зменшенню монотонності","Дозволяє працювати без перерв","Допомагає змінити характер діяльності"],"a":[1,3],"multi":true}]},{"n":5,"lecture":"Лк 5. Тренування для людей з низьким рівнем фізичної підготовки","url":"https://dl.nure.ua/mod/quiz/view.php?id=908046","qs":[{"q":"Які фізичні якості є пріоритетними для розвитку на початковому етапі тренувань","o":["Сила.","Ш видкість.","Витривалість.","Спортивна майстерність"],"a":[0,2],"multi":true},{"q":"Які вправи рекомендуються для розвитку гнучкості","o":["Розтягування основних груп м'язів.","Метання спортивних снарядів.","Нахили тулуба","Біг на максимальній швидкості."],"a":[0,2],"multi":true},{"q":"Що входить до підготовчої частини тренування","o":["Виконання вправ до повної втоми","Легка ходьба або повільний біг.","Суглобова розминка.","Максимальні силові вправи."],"a":[1,2],"multi":true},{"q":"Які позитивні зміни відбуваються в організмі під впливом регулярних тренувань","o":["Зростає ризик розвитку хронічних захворювань.","Зменшується рухливість суглобів.","Покращується робота серцево-судинної системи.","Підвищується фізична працездатність"],"a":[2,3],"multi":true},{"q":"Які фізичні якості є пріоритетними для розвитку на початковому етапі тренувань","o":["Плавання","Швидка ходьба.","Піднімання максимальної штанги.","Спринтерський біг на 100 метрів."],"a":[0,1],"multi":true},{"q":"Які фактори забезпечують безпечність тренувань","o":["Використання навантаження відповідно до рівня фізичної підготовленості.","Обов'язкова розминка перед основною частиною тренування.","Ігнорування рекомендацій щодо самоконтролю.","Відмова від відпочинку між тренуваннями."],"a":[0,1],"multi":true}]},{"n":6,"lecture":"Лк 6. Вплив музики на фізичну та розумову працездатність","url":"https://dl.nure.ua/mod/quiz/view.php?id=909822","qs":[{"q":"Чому музика з текстом може відволікати під час навчання?","o":["Вокальна музика завжди знижує фізичну витривалість","Слова можуть конкурувати за увагу з навчальним матеріалом","Текст пісні не містить інформації"],"a":[1],"multi":false},{"q":"Що може негативно впливати на концентрацію під час роботи?","o":["Відсутність вокалу","Надмірна гучність або складна музика","Комфортна гучність"],"a":[1],"multi":false},{"q":"Який музичний параметр пов’язаний зі швидкістю музичного руху?","o":["Темп","Тембр","Назва альбому"],"a":[0],"multi":false},{"q":"Де музика може бути корисною під час фізичної активності?","o":["Завжди усувати втому","Підвищувати мотивацію та допомагати підтримувати ритм","Повністю замінювати фізичну підготовку"],"a":[1],"multi":false},{"q":"Від чого найбільше залежить індивідуальна реакція людини на музику?","o":["Лише від кількості музичних інструментів","Від уподобань, емоційного стану та типу завдання","Лише від тривалості композиції"],"a":[1],"multi":false},{"q":"Яке твердження найточніше описує вплив музики на розумову працездатність?","o":["Музика завжди погіршує навчання","Ефект залежить від завдання, музики та індивідуальних особливостей","Музика завжди покращує пам’ять і концентрацію"],"a":[1],"multi":false}]},{"n":7,"lecture":"Лк 7. Вплив фізичних вправ на когнітивні функції людей з нейровідмінностями","url":"https://dl.nure.ua/mod/quiz/view.php?id=910172","qs":[{"q":"Що можна сказати про фізичні вправи та дислексію?","o":["Фізична активність не має жодного зв’язку з когнітивним функціонуванням","Фізична активність може опосередковано підтримувати увагу та готовність до навчання","Фізичні вправи повністю виліковують дислексію"],"a":[1],"multi":false},{"q":"Який головний висновок презентації?","o":["Найбільшу користь дають тільки дуже інтенсивні тренування","Фізична активність є одним із інструментів підтримки когнітивного функціонування та має застосовуватися індивідуально","Когнітивні функції не залежать від фізичної активності"],"a":[1],"multi":false},{"q":"Який можливий ефект фізичних вправ на когнітивні функції може спостерігатися безпосередньо після навантаження?","o":["Зникнення потреби в інших методах допомоги","Тимчасове покращення уваги та виконавчого контролю","Повне усунення симптомів нейровідмінності"],"a":[1],"multi":false},{"q":"Яка особливість важлива під час організації фізичних вправ для аутичних людей?","o":["Ігнорувати сенсорну чутливість","Враховувати сенсорні потреби та забезпечувати передбачуваність середовища Використовувати тільки силові вправи","Використовувати тільки силові вправи"],"a":[1],"multi":false},{"q":"Який підхід до фізичної активності є найбільш доцільним для нейровідмінної людини?","o":["Індивідуалізована, регулярна та посильна активність","Максимально інтенсивні тренування щодня","Виключно професійний спорт"],"a":[0],"multi":false},{"q":"Що найкраще описує поняття «нейровідмінність»?","o":["Тимчасовий стан після фізичного навантаження","Природна варіативність роботи нервової системи","Порушення, яке завжди потребує лікування"],"a":[1],"multi":false}]},{"n":8,"lecture":"Лк 8. Вплив порушень сну на фізичну та когнітивну працездатність","url":"https://dl.nure.ua/mod/quiz/view.php?id=910242","qs":[{"q":"Які фактори важливі для ефективної навчальної діяльності","o":["Раціональне фізичне навантаження","Навчання без перерв протягом усієї ночі","Постійне недосипання","Достатній сон"],"a":[0,3],"multi":true},{"q":"Які наслідки може мати недостатній сон","o":["Підвищення витривалості","Зниження концентрації уваги","Збільшення швидкості реакції","Поява втоми та сонливості"],"a":[1,3],"multi":true},{"q":"Як недостатній сон може впливати на фізичну працездатність","o":["Повністю усуває потребу у відновленні","Завжди підвищує фізичну витривалість","Може сприяти швидшій появі втоми","Може знижувати мотивацію до фізичної активності"],"a":[2,3],"multi":true},{"q":"Які компоненти важливо поєднувати для підтримання працездатності","o":["Сон","Фізичну активність","Постійне недосипання","Безперервне навчання без відпочинку"],"a":[0,1],"multi":true},{"q":"Що може спостерігатися після недостатнього сну під час навчання","o":["Складніше запам’ятовування матеріалу","Частіше відволікання","Краща концентрація протягом усього дня","Зменшення кількості помилок"],"a":[0,1],"multi":true},{"q":"Що доцільно робити студенту для підтримання працездатності","o":["Відмовлятися від фізичної активності","Робити перерви під час тривалої роботи за комп’ютером","Регулярно скорочувати час сну заради навчання","Дотримуватися стабільного режиму сну"],"a":[1,3],"multi":true}]},{"n":9,"lecture":"Лк 9. Корисні лайфхаки для зняття напруги, підвищення працездатності на робочому місці","url":"https://dl.nure.ua/mod/quiz/view.php?id=910246","qs":[{"q":"Скільки разів за один підхід рекомендується виконувати вправу “Квадратне дихання(4-4-4-4) “?","o":["5 разів","6 разів","4 рази","7 разів"],"a":[0,2],"multi":true},{"q":"Скільки циклів дихання 4-7-8 рекомендується виконувати за один підхід?","o":["8 циклів","7 циклів","3 цикли","4 цикли"],"a":[2,3],"multi":true},{"q":"На скільки відсотків здатна підвищити індивідуальну працездатність персоналізація робочого місця за допомогою правильного світла ,ергономіки та декору?","o":["На 60 відсотків","На 50 відсотків","На 20 відсотків","На 15 відсотків"],"a":[2,3],"multi":true},{"q":"Яка напруга знімається за допомогою правила “20-20-20”?","o":["Ментальна","Судинна","Зорова","М’язова"],"a":[0,2],"multi":true},{"q":"Скільки хвилин рекомендується посидіти в повній темряві та теплі після виконання експрес-пальмінгу?","o":["1 хвилину","8 хвилин","7 хвилин","2 хвилини"],"a":[0,3],"multi":true},{"q":"В яких частинах тіла знімає затискачі вправа “Лимон”?","o":["В литкових м'язах","В м’язах обличчя","В м’язах спини","В кистях"],"a":[1,3],"multi":true}]},{"n":10,"lecture":"Лк 10. Хронічний стрес та його вплив на психофізіологічний стан людини","url":"https://dl.nure.ua/mod/quiz/view.php?id=910253","qs":[{"q":"Що відбувається з організмом під час реакції «бий або тікай»?","o":["Повністю припиняється робота м'язів","Прискорюється дихання","Збільшується частота серцевих скорочень","Знижується готовність до фізичної дії"],"a":[1,2],"multi":true},{"q":"Що може призводити до накопичення алостатичного навантаження","o":["Одноразова коротка фізична активність","Регулярне повноцінне відновлення","Постійна або повторювана дія стресових факторів","Недостатній сон та відпочинок"],"a":[2,3],"multi":true},{"q":"Що може належати до копінгу, спрямованого на регулювання емоцій","o":["Відмова від будь-якої діяльності","Дихальні вправи","Постійне уникнення проблеми","Фізична активність"],"a":[1,3],"multi":true},{"q":"Що характеризує хронічний стрес","o":["Тривала дія стресових факторів","Недостатня можливість організму для відновлення","Одноразова короткочасна фізична активність","Повна відсутність адаптаційних реакцій"],"a":[0,1],"multi":true},{"q":"Які гормони відіграють важливу роль у реакції «бий або тікай»","o":["Адреналін","Мелатонін","Інсулін","Норадреналін"],"a":[0,3],"multi":true},{"q":"Від чого, відповідно до теорії Річарда Лазаруса, залежить реакція людини на стрес","o":["Тільки від сили зовнішнього стресора","Тільки від рівня фізичної підготовленості","Від того, які можливості людина бачить для її подолання","Від того, як людина сприймає та оцінює ситуацію"],"a":[2,3],"multi":true}]},{"n":11,"lecture":"Лк 11. Як фізична активність впливає на нервову систему","url":"https://dl.nure.ua/mod/quiz/view.php?id=915356","qs":[{"q":"Процес утворення нових капілярів у тканині мозку під впливом регулярних фізичних навантажень:","o":["Мітоз","Ангіогенез","Апоптоз"],"a":[1],"multi":false},{"q":"Структура мозку, в якій у дорослої людини триває нейрогенез і яка відповідає за формування пам’яті:","o":["Гіпокамп","Мозочок","Таламу"],"a":[0],"multi":false},{"q":"Клітини, що формують мієлінову оболонку аксонів у центральній нервовій системі:","o":["Мікроглія","Олігодендроцити","Астроцити"],"a":[1],"multi":false},{"q":"Біологічно активна речовина, що виділяється скелетними м’язами під час скорочення і здатна впливати на мозок:","o":["Гормон росту","Цитокін","Міокін"],"a":[2],"multi":false},{"q":"Який нейромедіатор найбільше пов’язаний із відчуттям мотивації та системою винагороди?","o":["Норадреналін","Серотонін","Дофамін"],"a":[2],"multi":false},{"q":"Який нейротрофічний фактор найбільше пов’язаний зі стимуляцією нейрогенезу в гіпокампі під впливом аеробних навантажень?","o":["BDNF (мозковий нейротрофічний фактор)","Інсулін","Дофамін"],"a":[0],"multi":false}]},{"n":13,"lecture":"Лк 13. WEARABLE-технології у фізичній культурі","url":"https://dl.nure.ua/mod/quiz/view.php?id=915676","qs":[{"q":"Які дані допомагають оцінити ефективність тренування","o":["Частота серцевих скорочень","Температура повітря в аудиторії","Колір спортивного одягу","Пройдена дистанція"],"a":[0,3],"multi":true},{"q":"Які переваги використання wearable-технологій для студентів","o":["Заміна викладача","Індивідуалізація тренувань","Підвищення мотивації до занять","Повне виключення фізичних вправ"],"a":[1,2],"multi":true},{"q":"Які функції wearable-технологій сприяють здоровому способу життя","o":["Редагування фотографій","Створення презентацій","Моніторинг сну","Контроль фізичної активності"],"a":[2,3],"multi":true},{"q":"Для чого використовуються wearable-технології під час занять фізичною культурою","o":["Друку навчальних матеріалів","Моніторингу фізичної активності","Ремонту спортивного інвентарю","Контролю фізичного навантаження"],"a":[1,3],"multi":true},{"q":"Що належить до wearable-технологій","o":["Настільний комп'ютер","Фітнес-браслет","Смартгодинник"],"a":[1,2],"multi":true},{"q":"Які рекомендації є правильними під час використання wearable-технологій?","o":["Аналізувати результати після тренування","Контролювати інтенсивність фізичного навантаження","Використовувати пристрій лише як прикрасу","Повністю ігнорувати власне самопочуття"],"a":[0,1],"multi":true}]},{"n":14,"lecture":"Лк 14. Мітохондріальне здоров'я та енергетичний обмін організму","url":"https://dl.nure.ua/mod/quiz/view.php?id=915680","qs":[{"q":"Які структурні компоненти входять до складу мітохондрії","o":["Суглобовий хрящ","Матрикс","Легеневі альвеоли","Кристи"],"a":[1,3],"multi":true},{"q":"З якими характеристиками пов’язаний стан мітохондріальної системи","o":["З кольором очей","З ефективністю використання кисню","Зі швидкістю росту волосся","З фізичною витривалістю"],"a":[1,3],"multi":true},{"q":"Яку основну роль виконують мітохондрії в клітині","o":["Забезпечують утворення АТФ","Забезпечують організм водою","Перетворюють енергію поживних речовин у форму, яку може використовувати клітина","Відповідають лише за травлення їжі"],"a":[0,2],"multi":true},{"q":"Які етапи беруть участь в утворенні енергії в клітині","o":["Гліколіз","Травлення їжі в шлунку","Дихальний ланцюг та окисне фосфорилювання","Передача нервового імпульсу"],"a":[0,2],"multi":true},{"q":"Які енергетичні системи використовуються під час фізичного навантаження","o":["Анаеробний гліколіз","АТФ-КФ система","Імунна система","Травна система"],"a":[0,1],"multi":true},{"q":"Які твердження характеризують АТФ","o":["АТФ не потребує постійного відновлення під час фізичного навантаження","Енергія АТФ використовується для скорочення м’язів","Запас готової АТФ у м’язах є необмеженим","АТФ є «енергетичною валютою» клітини"],"a":[1,3],"multi":true}]},{"n":15,"lecture":"Лк 15. Техніки самооборони","url":"https://dl.nure.ua/mod/quiz/view.php?id=918963","qs":[{"q":"При застосуванні для самооборони кулькової ручки у який бік має бути спрямований її гострий кінець ?","o":["Вперед","Вгору","Вниз","Вправо"],"a":[0,2],"multi":true},{"q":"В які місця тіла супротивника треба завдати удару стопою під час звільнення від захоплення за зап'ястя руки позаду ?","o":["В гомілку","У спину","У груди","В пах"],"a":[0,3],"multi":true},{"q":"Найбільш вразливі місця на ногах","o":["Задня поверхня стегна","Передня поверхня стегна","Колінний суглоб","Підьом стопи"],"a":[2,3],"multi":true},{"q":"В які місця тіла супротивника наноситься удар основою долоні ?","o":["У спину","У груди","В основу носа","В нижню щелепу"],"a":[2,3],"multi":true},{"q":"Найбільш вразливі місця на голові","o":["Лоб","Вилична кістка","Підборіддя","Скроня"],"a":[2,3],"multi":true},{"q":"Найбільш вразливі місця на руках","o":["Передпліччя","Плече","Лікоть","Пальці рук"],"a":[2,3],"multi":true}]},{"n":16,"lecture":"Лк 16. Перша допомога при невідкладних станах","url":"https://dl.nure.ua/mod/quiz/view.php?id=919692","qs":[{"q":"Перші дії при кровотечі","o":["дати воду","здіїснити тиск на рану чистою тканиною.","укладіть людину на спину","накласти стерильну пов ’ язку."],"a":[1,3],"multi":true},{"q":"Ознаки задухи","o":["людина не дихає","людина не може дихати, говорити.","людина кашляє, дихає з утрудненям.","людина не реагує на дотик."],"a":[1,2],"multi":true},{"q":"Перша допомога при задусі","o":["обхопить живіт, різко натиснить вгору.","укласти людину набік.","5 сильних ударів між лопатками.","зафіксувати тіло або кінцівки"],"a":[0,2],"multi":true},{"q":"Як діяти при епілептичному нападі :","o":["зафіксувати тіло або кінцівки","після нападу укладіть набік","захистить голову.","спробувати розжати рот."],"a":[1,2],"multi":true},{"q":"Як діяти при непритомності","o":["зробити 5 ударів між лщпатками","перевірити дихання та пульс.","дати людині воду.","укладіть людину на спину, голова збоку."],"a":[1,3],"multi":true},{"q":"Чого не можно робити при епілептичному нападі :","o":["спробувати розжати рот","укласти людину набік","торкатися до голови","дати воду"],"a":[0,3],"multi":true}]},{"n":17,"lecture":"Лк 17. Самомасаж як засіб зміцнення здоров'я та підвищення працездатності","url":"https://dl.nure.ua/mod/quiz/view.php?id=919699","qs":[{"q":"Який позитивний вплив самомасаж надає на м'язи та нервову систему?","o":["Повністю блокує передачу нервових імпульсів","Повністю виключає стомлення м'язів.","Сприяє підвищенню еластичності м'язових волокон.","Може сприяти зниженню м'язової напруги."],"a":[2,3],"multi":true},{"q":"Що таке самомасаж?","o":["Лікування захворювань виключно за допомогою ліків.","Метод підвищення життєвого тонусу та зняття втоми.","Самостійна механічна дія на певні ділянки власного тіла.","Вплив на тіло лише за допомогою спеціальних апаратів"],"a":[1,2],"multi":true},{"q":"У яких випадках самомасаж протипоказаний?","o":["При хорошому самопочутті.","При гострих захворюваннях","Після легкої розминки.","при температурі"],"a":[1,3],"multi":true},{"q":"Як самомасаж впливає на шкіру?","o":["Підвищує еластичність та пружність шкіри.","Погіршує циркуляцію лімфи","Повністю припиняє роботу сальних та потових залоз.","Сприяє покращенню кровопостачання шкіри."],"a":[0,3],"multi":true},{"q":"Масажні рухи повинні бути спрямовані:","o":["до лімфатичних вузлів","від лімфатичних вузлів"],"a":[0],"multi":false},{"q":"Яких правил необхідно дотримуватись при проведенні самомасажу?","o":["Вибирати зручне положення тіла та намагатися розслабити м'язи.","Масажувати безпосередньо лімфатичні вузли.","Виконувати масаж чистими руками та на чистому тілі.","Домагатися хворобливих відчуттів для посилення ефекту."],"a":[0,2],"multi":true}]}]</script>
 <script>
 {
@@ -123,35 +116,39 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>s.toLowerCase().replace(/[’'ʼ`]/g,"'").replace(/\s+/g,' ').trim();
+const short=s=>s.replace(/^Лк\.?\s*\d+\.?\s*/,'');
 const hl=(s,q)=>{const raw=s.replace(/\s+/g,' ').trim(),j=q?norm(raw).indexOf(q):-1;
  return j<0?esc(raw):esc(raw.slice(0,j))+'<mark>'+esc(raw.slice(j,j+q.length))+'</mark>'+esc(raw.slice(j+q.length));};
 let cur=null;
-$('bibs').innerHTML=D.map(t=>`<button class="bib" id="b${t.n}" data-n="${t.n}" aria-pressed="false"><svg class="hat" width="34" height="30" viewBox="0 0 34 30" aria-hidden="true" focusable="false"><path d="M3 24C6 12 14 3 24 4c4 .5 6 4 5 9l-2 9z" fill="#d6332a"/><rect x="1" y="21" width="28" height="7" rx="3.5" fill="#fff"/><circle cx="28" cy="12" r="4" fill="#fff"/></svg>${t.n}</button>`).join('');
-// New Year: garland bulbs
-{const g=$('garland'),colors=['#ffd24a','#5fd39a','#fff6ee','#9fd8ff'],cords=[6,12,16,12,6,2];
- if(g)for(let i=0;i<22;i++){const s=document.createElement('span');s.style.setProperty('--c',colors[i%4]);s.style.setProperty('--cord',cords[i%6]+'px');s.append(document.createElement('i'));g.append(s);}}
-const card=(x,i,t,q)=>`<li class="qa"><div class="qn">${t?`Тест ${t.n} · `:''}Питання ${i+1}${x.multi?'<span class="tag">кілька відповідей</span>':''}</div>
- <div class="qt">${hl(x.q,q)}</div><ul class="opts">${x.o.map((o,k)=>`<li class="${x.a.includes(k)?'ok':''}">${hl(o,q)}</li>`).join('')}</ul></li>`;
+$('tests').innerHTML=D.map(t=>`<button class="t" id="t${t.n}" data-n="${t.n}" aria-current="false"><b>${t.n}</b><span>${esc(short(t.lecture))}</span></button>`).join('');
+const card=(x,i,t,q)=>`<li class="qa"><div class="qh"><b>${i+1}</b><div><div class="qt">${hl(x.q,q)}</div>${t||x.multi?`<p class="meta">${t?`Тест ${t.n}${x.multi?' · ':''}`:''}${x.multi?'кілька відповідей':''}</p>`:''}</div></div>
+ <ul class="opts">${x.o.map((o,k)=>`<li class="${x.a.includes(k)?'ok':''}">${hl(o,q)}</li>`).join('')}</ul></li>`;
+function mark(n){for(const b of document.querySelectorAll('.t'))b.setAttribute('aria-current',b.dataset.n==n)}
 function show(n){
- cur=D.find(t=>t.n==n)||D[0];
- for(const b of document.querySelectorAll('.bib'))b.setAttribute('aria-pressed',b.dataset.n==cur.n);
- $('head').innerHTML=`<h2>Тест ${cur.n}</h2><p>${esc(cur.lecture)} · <a href="${esc(cur.url)}">відкрити в Moodle</a></p>`;
- $('list').innerHTML=cur.qs.map((x,i)=>card(x,i,null,'')).join('');
- $('empty').hidden=true;
+ const i=Math.max(0,D.findIndex(t=>t.n==n));cur=D[i];mark(cur.n);
+ $('head').innerHTML=`<h1>Тест ${cur.n}</h1><p>${esc(short(cur.lecture))}</p><div class="chips"><span class="chip">${cur.qs.length} питань</span><a class="chip" href="${esc(cur.url)}">Відкрити в Moodle ↗</a></div>`;
+ $('list').innerHTML=cur.qs.map((x,k)=>card(x,k,null,'')).join('');
+ $('empty').hidden=true;$('prev').disabled=i===0;$('next').disabled=i===D.length-1;
+ document.querySelector('.nav').hidden=false;
+ const b=$('t'+cur.n);if(b&&matchMedia('(max-width:860px)').matches)b.scrollIntoView({block:'nearest',inline:'center'});
 }
 function search(raw){
  const q=norm(raw);
- if(q.length<2){show(cur?cur.n:(location.hash.slice(2)||D[0].n));return;}
+ if(q.length<2){show(cur?cur.n:D[0].n);return;}
  const hits=[];D.forEach(t=>t.qs.forEach((x,i)=>{if(norm(x.q).includes(q)||x.o.some(o=>norm(o).includes(q)))hits.push(card(x,i,t,q))}));
- for(const b of document.querySelectorAll('.bib'))b.setAttribute('aria-pressed','false');
- $('head').innerHTML=`<h2>Пошук</h2><p>Знайдено: ${hits.length}</p>`;
+ mark(null);document.querySelector('.nav').hidden=true;
+ $('head').innerHTML=`<h1>Пошук</h1><p>Знайдено питань: ${hits.length}</p>`;
  $('list').innerHTML=hits.join('');$('empty').hidden=hits.length>0;
 }
-$('bibs').addEventListener('click',e=>{const b=e.target.closest('.bib');if(!b)return;$('q').value='';location.hash='t'+b.dataset.n;});
+const go=d=>{const i=D.findIndex(t=>t.n==cur.n)+d;if(D[i])location.hash='t'+D[i].n};
+$('tests').addEventListener('click',e=>{const b=e.target.closest('.t');if(!b)return;$('q').value='';location.hash='t'+b.dataset.n;});
+$('prev').addEventListener('click',()=>go(-1));$('next').addEventListener('click',()=>go(1));
 $('q').addEventListener('input',e=>search(e.target.value));
-$('onlyok').addEventListener('change',e=>{document.body.classList.toggle('hide-wrong',e.target.checked);try{localStorage.setItem('fvs-onlyok',e.target.checked?'1':'')}catch(_){}});
-try{if(localStorage.getItem('fvs-onlyok')){$('onlyok').checked=true;document.body.classList.add('hide-wrong')}}catch(_){}
-const route=()=>{const m=location.hash.match(/^#t(\d+)$/);show(m?m[1]:D[0].n)};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'){if(e.key==='Escape'){e.target.value='';search('');e.target.blur()}return}
+ if(e.key==='/'){e.preventDefault();$('q').focus()}else if(e.key==='ArrowLeft')go(-1);else if(e.key==='ArrowRight')go(1);});
+$('onlyok').addEventListener('change',e=>{document.body.classList.toggle('only',e.target.checked);try{localStorage.setItem('fvs-onlyok',e.target.checked?'1':'')}catch(_){}});
+try{if(localStorage.getItem('fvs-onlyok')){$('onlyok').checked=true;document.body.classList.add('only')}}catch(_){}
+const route=()=>{const m=location.hash.match(/^#t(\d+)$/);$('q').value='';show(m?m[1]:D[0].n);scrollTo(0,0)};
 addEventListener('hashchange',route);route();
 }
 </script>
